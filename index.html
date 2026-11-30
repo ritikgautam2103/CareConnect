@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareConnect — AI Doctor Finder & Healthcare Ranking India</title>
+  <link rel="icon" type="image/png" href="/assets/careconnect-brand-logo.png?v=3" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
+</head>
+<body>
+  <!-- ROLE-BASED LOGIN & SIGN-UP PORTAL -->
+  <section id="loginPage" class="login-page">
+    <div class="login-glow login-glow-1" aria-hidden="true"></div>
+    <div class="login-glow login-glow-2" aria-hidden="true"></div>
+
+    <div class="login-shell">
+      <!-- Left Showcase Panel -->
+      <div class="login-showcase">
+        <div class="login-brand-row">
+          <img src="/assets/careconnect-brand-logo.png?v=3" alt="CareConnect Healthcare Logo" class="login-logo" />
+          <div>
+            <h2>Care<span>Connect</span></h2>
+            <p>Better Doctors. Healthier You.</p>
+          </div>
+        </div>
+
+        <h3 class="login-hero-heading">Healthcare Access Tailored to Your Role</h3>
+        <p class="login-hero-sub">
+          Sign in as a Patient, Doctor, or Website Administrator to enter your dedicated CareConnect workspace.
+        </p>
+
+        <div class="role-access-list">
+          <div class="role-access-item">
+            <span class="ra-icon">🧑‍⚕️</span>
+            <div>
+              <strong>Patient Portal</strong>
+              <span>AI symptom search, condition chances, nearby doctor ranking &amp; consultation booking.</span>
+            </div>
+          </div>
+          <div class="role-access-item">
+            <span class="ra-icon">🩺</span>
+            <div>
+              <strong>Doctor Portal</strong>
+              <span>Full AI doctor search PLUS Doctor Onboarding &amp; clinic profile registration.</span>
+            </div>
+          </div>
+          <div class="role-access-item">
+            <span class="ra-icon">🛡️</span>
+            <div>
+              <strong>Admin Management</strong>
+              <span>Full access to Patient Search, Doctor Onboarding, Doctor Verification &amp; Bookings.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Form Panel -->
+      <div class="login-card">
+        <div class="auth-role-tabs" role="tablist" aria-label="Select Login Role">
+          <button type="button" class="role-tab active" data-role="patient" onclick="selectAuthRole('patient')">
+            <span>🧑‍⚕️</span> Patient
+          </button>
+          <button type="button" class="role-tab" data-role="doctor" onclick="selectAuthRole('doctor')">
+            <span>🩺</span> Doctor
+          </button>
+          <button type="button" class="role-tab" data-role="admin" onclick="selectAuthRole('admin')">
+            <span>🛡️</span> Admin
+          </button>
+        </div>
+
+        <div class="auth-mode-header">
+          <div>
+            <h3 id="authFormTitle">Patient Login</h3>
+            <p id="authRoleHint">Access AI symptom analyzer &amp; nearby doctor search.</p>
+          </div>
+          <div id="authModeToggleWrap" class="auth-mode-switch">
+            <button type="button" id="btnModeLogin" class="mode-btn active" onclick="setAuthMode('login')">Sign In</button>
+            <button type="button" id="btnModeRegister" class="mode-btn" onclick="setAuthMode('register')">Sign Up</button>
+          </div>
+        </div>
+
+        <div id="authErrorBox" class="auth-error-box" style="display:none;"></div>
+
+        <form id="authForm" class="auth-form">
+          <div id="registerFields" style="display:none;">
+            <div class="field-group" style="margin-bottom: 12px;">
+              <label for="authFullName">Full Name *</label>
+              <input type="text" id="authFullName" class="input-control" placeholder="e.g., Aarav Sharma or Dr. Verma" />
+            </div>
+            <div class="field-group" style="margin-bottom: 12px;">
+              <label for="authPhone">Phone Number</label>
+              <input type="text" id="authPhone" class="input-control" placeholder="e.g., +91-98390-00000" />
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 12px;">
+            <label for="authEmail">Email Address *</label>
+            <input type="email" id="authEmail" class="input-control" required placeholder="patient@careconnect.in" value="patient@careconnect.in" />
+          </div>
+
+          <div class="field-group" style="margin-bottom: 12px;">
+            <label for="authPassword">Password *</label>
+            <input type="password" id="authPassword" class="input-control" required placeholder="Enter password" value="patient123" />
+          </div>
+
+          <div id="adminCodeGroup" class="admin-code-box" style="display:none;">
+            <div class="field-group">
+              <label for="authAdminCode">🔐 Official Admin Security Code *</label>
+              <input type="password" id="authAdminCode" class="input-control" placeholder="Enter authorized CareConnect Admin Code" />
+              <small style="color:#92400e; font-size:0.75rem; font-weight:600;">
+                Restricted to CareConnect officials only (required for both Admin Sign In &amp; Sign Up).
+              </small>
+            </div>
+          </div>
+
+          <button type="submit" id="authSubmitBtn" class="btn-primary" style="width:100%;">
+            Sign In as Patient →
+          </button>
+        </form>
+
+        <div class="demo-credentials-box">
+          <div class="demo-title">⚡ Public Demo Accounts (Patient &amp; Doctor)</div>
+          <div class="demo-btns-row" style="grid-template-columns: repeat(2, 1fr);">
+            <button type="button" class="demo-btn" onclick="quickDemoLogin('patient')">
+              <strong>Demo Patient</strong>
+              <span>patient@careconnect.in</span>
+            </button>
+            <button type="button" class="demo-btn" onclick="quickDemoLogin('doctor')">
+              <strong>Demo Doctor</strong>
+              <span>doctor@careconnect.in</span>
+            </button>
+          </div>
+          <p style="margin:8px 0 0; font-size:0.74rem; color:#64748b;">
+            🛡️ Admin login &amp; sign-up are restricted to authorized officials with an Admin Security Code.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION SHELL (visible after login) -->
+  <div id="mainAppShell" style="display:none;">
+  <!-- Modern Top Taskbar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" onclick="switchView('find')">
+        <img src="/assets/careconnect-brand-logo.png?v=3" alt="CareConnect Healthcare Logo" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title-line">
+            <h1>Care<span>Connect</span></h1>
+            <span class="ai-live-pill"><span class="pulse-dot"></span> AI Ready</span>
+          </div>
+          <p data-i18n="brand_tagline">Better Doctors. Healthier You.</p>
+        </div>
+      </a>
+
+      <nav class="nav-pill-track" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-view="find" onclick="switchView('find')">
+          <span class="nav-ico">✨</span>
+          <span data-i18n="nav_find">Find a Doctor</span>
+        </button>
+        <button class="nav-btn" data-view="browse" onclick="switchView('browse')">
+          <span class="nav-ico">🩺</span>
+          <span data-i18n="nav_browse">Browse Doctors</span>
+        </button>
+        <button class="nav-btn" data-view="how" onclick="switchView('how')">
+          <span class="nav-ico">📊</span>
+          <span data-i18n="nav_how">How AI Ranks</span>
+        </button>
+        <button class="nav-btn role-admin-only" id="navAdminBtn" data-view="admin" onclick="switchView('admin')" style="display:none;">
+          <span class="nav-ico">🛡️</span>
+          <span>Admin Panel</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-box">
+          <label for="langSelect">🌐</label>
+          <select id="langSelect" class="lang-select" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+          </select>
+        </div>
+
+        <button class="nav-btn nav-cta-doctor role-doctor-or-admin" id="navJoinBtn" data-view="join" onclick="switchView('join')" style="display:none;">
+          <span>➕</span>
+          <span data-i18n="nav_join">For Doctors (Join)</span>
+        </button>
+
+        <div class="user-session-pill" id="userSessionPill">
+          <span class="user-role-tag" id="userRoleTag">Patient</span>
+          <span class="user-name-lbl" id="userNameLbl">User</span>
+          <button type="button" class="btn-logout" onclick="logoutUser()" title="Logout / Switch Account">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Smart Symptom Search Bar (visible on Find view) -->
+  <section id="heroSection" class="hero">
+    <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="hero-top-row">
+        <div class="hero-badge">🩺 <span data-i18n="hero_badge">AI-Powered Healthcare Navigation Across India</span></div>
+        <div class="hero-stats-strip">
+          <span class="stat-pill"><strong>31+</strong> Verified Doctors</span>
+          <span class="stat-pill"><strong>15</strong> Specialties</span>
+          <span class="stat-pill"><strong>10+</strong> Cities</span>
+          <span class="stat-pill"><strong>6</strong> Languages</span>
+        </div>
+      </div>
+      <h2 data-i18n="hero_title">Find the Right, Trusted &amp; Nearest Doctor Around You</h2>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        Describe your symptoms or enter a known disease, share your address and budget — CareConnect AI categorizes your condition, estimates likely causes, and ranks the best nearby doctors.
+      </p>
+
+      <!-- Visual Specialty Quick-Picker -->
+      <div class="specialty-strip" aria-label="Quick Specialty Selector">
+        <button type="button" class="spec-tile" onclick="quickPickSpecialty('General Medicine', 'High fever with body ache and headache for 2 days', this)">
+          <span class="spec-icon">🌡️</span>
+          <span>Fever &amp; Flu</span>
+        </button>
+        <button type="button" class="spec-tile" onclick="quickPickSpecialty('Cardiology', 'Chest tightness, high blood pressure and palpitations', this)">
+          <span class="spec-icon">❤️</span>
+          <span>Heart &amp; BP</span>
+        </button>
+        <button type="button" class="spec-tile" onclick="quickPickSpecialty('Gastroenterology', 'Stomach pain, burning acidity and bloating after meals', this)">
+          <span class="spec-icon">🩺</span>
+          <span>Stomach &amp; Liver</span>
+        </button>
+        <button type="button" class="spec-tile" onclick="quickPickSpecialty('Endocrinology', 'High blood sugar, frequent urination and thyroid checkup', this)">
+          <span class="spec-icon">🩸</span>
+          <span>Diabetes &amp; Thyroid</span>
+        </button>
+        <button type="button" class="spec-tile" onclick="quickPickSpecialty('Orthopedics', 'Persistent knee pain and lower back stiffness', this)">
+          <span class="spec-icon">🦴</span>
+          <span>Bones &amp; Joints</span>
+        </button>
+        <button type="button" class="spec-tile" onclick="quickPickSpecialty('Dermatology', 'Itchy red skin rash and fungal infection', this)">
+          <span class="spec-icon">🧴</span>
+          <span>Skin &amp; Hair</span>
+        </button>
+        <button type="button" class="spec-tile" onclick="quickPickSpecialty('Neurology', 'Severe migraine headache and dizziness', this)">
+          <span class="spec-icon">🧠</span>
+          <span>Brain &amp; Nerves</span>
+        </button>
+        <button type="button" class="spec-tile" onclick="quickPickSpecialty('Pediatrics', 'Child fever, cough and vaccination checkup', this)">
+          <span class="spec-icon">👶</span>
+          <span>Child Care</span>
+        </button>
+      </div>
+
+      <!-- ChatGPT / Gemini-style Unified AI Prompt Composer -->
+      <form id="searchForm" class="ai-composer">
+        <div class="composer-top-bar">
+          <div class="composer-ai-label">
+            <span class="sparkle-badge">✦</span>
+            <label for="symptomsInput" data-i18n="label_symptoms">Ask CareConnect AI — Describe your disease or symptoms</label>
+          </div>
+          <span class="composer-hint">Press <strong>Enter</strong> to analyze</span>
+        </div>
+
+        <textarea
+          id="symptomsInput"
+          class="composer-textarea"
+          rows="2"
+          data-i18n-placeholder="placeholder_symptoms"
+          placeholder="Ask anything about your health... e.g., High fever with body ache for 3 days, chest tightness, acidity, diabetes checkup..."
+        >High fever with body ache and headache for 2 days</textarea>
+
+        <!-- Embedded Bottom Toolbar inside Composer (like ChatGPT / Gemini) -->
+        <div class="composer-toolbar">
+          <div class="composer-pills">
+            <!-- Location Pill -->
+            <div class="composer-pill location-pill" title="Your Address / City / Pincode">
+              <span>📍</span>
+              <input
+                type="text"
+                id="addressInput"
+                class="pill-text-input"
+                list="indiaCitiesList"
+                data-i18n-placeholder="placeholder_location"
+                placeholder="Address / City / Pincode"
+                value="Gomti Nagar, Lucknow"
+              />
+              <button type="button" id="detectGpsBtn" class="pill-gps-btn" onclick="detectLocation()" title="Use GPS Location" data-i18n="btn_detect">
+                GPS
+              </button>
+            </div>
+
+            <!-- Specialization Pill -->
+            <div class="composer-pill" title="Filter by Specialization">
+              <span>🩺</span>
+              <select id="searchSpecialtyFilter" class="pill-select" aria-label="Specialization">
+                <option value="all" data-i18n="opt_all_spec">Specialization: AI Auto</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Cardiology">Cardiology (Heart)</option>
+                <option value="Pulmonology">Pulmonology (Lungs)</option>
+                <option value="Gastroenterology">Gastroenterology</option>
+                <option value="Endocrinology">Endocrinology (Sugar/Thyroid)</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Orthopedics">Orthopedics (Bones)</option>
+                <option value="Dermatology">Dermatology (Skin)</option>
+                <option value="Pediatrics">Pediatrics (Child)</option>
+                <option value="Gynecology">Gynecology</option>
+                <option value="ENT">ENT</option>
+                <option value="Ophthalmology">Ophthalmology (Eye)</option>
+                <option value="Psychiatry">Psychiatry</option>
+                <option value="Nephrology">Nephrology &amp; Urology</option>
+                <option value="Dentistry">Dentistry</option>
+              </select>
+            </div>
+
+            <!-- Fees Pill -->
+            <div class="composer-pill" title="Filter by Consultation Fees">
+              <span>💰</span>
+              <select id="searchFeeFilter" class="pill-select" aria-label="Consultation Fees">
+                <option value="all" data-i18n="opt_all_fees">Fees: All (₹)</option>
+                <option value="0-300">Under ₹300</option>
+                <option value="0-500">Under ₹500</option>
+                <option value="0-700">Under ₹700</option>
+                <option value="300-800">₹300 – ₹800</option>
+                <option value="800-99999">₹800 &amp; Above</option>
+              </select>
+            </div>
+
+            <!-- City Pill -->
+            <div class="composer-pill" title="Filter by City">
+              <span>🏙️</span>
+              <select id="searchCityFilter" class="pill-select" aria-label="City">
+                <option value="all" data-i18n="opt_all_cities">City: All</option>
+                <option value="Lucknow">Lucknow</option>
+                <option value="Delhi">New Delhi</option>
+                <option value="Noida">Noida</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Pune">Pune</option>
+                <option value="Jaipur">Jaipur</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="composer-send-group">
+            <button type="button" id="voiceMicBtn" class="btn-mic" onclick="startVoicePrompt()" title="Speak your symptoms">
+              🎙️
+            </button>
+            <button type="submit" class="btn-ai-send" id="analyzeBtn" title="Analyze & Rank Doctors">
+              <span class="send-arrow">↑</span>
+              <span data-i18n="btn_analyze">Ask AI</span>
+            </button>
+          </div>
+        </div>
+
+        <datalist id="indiaCitiesList">
+          <option value="Gomti Nagar, Lucknow"></option>
+          <option value="Hazratganj, Lucknow"></option>
+          <option value="Aliganj, Lucknow"></option>
+          <option value="Indira Nagar, Lucknow"></option>
+          <option value="Saket, New Delhi"></option>
+          <option value="Connaught Place, New Delhi"></option>
+          <option value="Noida, UP"></option>
+          <option value="Bandra, Mumbai"></option>
+          <option value="Andheri, Mumbai"></option>
+          <option value="Koramangala, Bengaluru"></option>
+          <option value="Banjara Hills, Hyderabad"></option>
+          <option value="T Nagar, Chennai"></option>
+          <option value="Salt Lake, Kolkata"></option>
+          <option value="Koregaon Park, Pune"></option>
+          <option value="Malviya Nagar, Jaipur"></option>
+        </datalist>
+
+        <div class="composer-footer-row">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="strictBudgetCheck" checked />
+              <span data-i18n="strict_budget_label">Only show doctors within selected fee filter</span>
+            </label>
+            <button type="button" class="btn-link-reset" onclick="resetSearchFilters()" data-i18n="btn_reset_filters">Reset Filters</button>
+            <small id="gpsStatus" style="color: #0d9488; font-weight: 700;"></small>
+          </div>
+        </div>
+
+        <div class="quick-chips">
+          <span class="quick-label" data-i18n="quick_try">Try Prompt:</span>
+          <button type="button" class="chip-btn" onclick="applyQuickQuery('High fever with severe body ache and chills for 2 days')" data-i18n="chip_fever">High Fever &amp; Body Ache</button>
+          <button type="button" class="chip-btn" onclick="applyQuickQuery('Chest tightness, high blood pressure and palpitations')" data-i18n="chip_heart">Chest Pain &amp; High BP</button>
+          <button type="button" class="chip-btn" onclick="applyQuickQuery('Stomach pain, burning acidity and bloating after meals')" data-i18n="chip_stomach">Stomach Pain &amp; Acidity</button>
+          <button type="button" class="chip-btn" onclick="applyQuickQuery('High blood sugar, frequent urination and thyroid checkup')" data-i18n="chip_diabetes">Diabetes &amp; Thyroid</button>
+          <button type="button" class="chip-btn" onclick="applyQuickQuery('Persistent knee pain and lower back stiffness')" data-i18n="chip_ortho">Knee &amp; Back Pain</button>
+          <button type="button" class="chip-btn" onclick="applyQuickQuery('Itchy red skin rash and fungal infection')" data-i18n="chip_skin">Skin Rash &amp; Itching</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- VIEW 1: Find & Rank Results -->
+  <main id="view-find" class="view-section active">
+    <div class="container">
+      <div class="results-layout">
+        <!-- Left Column: AI Disease Categorization & Chances -->
+        <aside class="panel-card ai-panel" id="aiAnalysisPanel">
+          <h3 class="panel-title">🧠 <span data-i18n="ai_panel_title">AI Symptom &amp; Disease Categorization</span></h3>
+
+          <div class="ai-sublabel" data-i18n="ai_specialty">Recommended Medical Category</div>
+          <div class="specialty-pill" id="aiPrimarySpecialty">Loading...</div>
+          <div id="aiCategoryLabel" style="font-size: 0.88rem; color: #475569; font-weight: 600;"></div>
+
+          <div class="ai-sublabel" data-i18n="ai_chances">Estimated Condition Chances</div>
+          <div id="aiChancesList"></div>
+
+          <div class="ai-sublabel" data-i18n="ai_tests">Suggested Initial Checks / Tests</div>
+          <div class="test-tags" id="aiTestsList"></div>
+
+          <div class="ai-sublabel" data-i18n="ai_urgency">Consultation Urgency</div>
+          <div class="urgency-box" id="aiUrgencyBox"></div>
+
+          <div id="aiRedFlagBox" class="red-flag-box" style="display: none;"></div>
+
+          <p class="disclaimer-text" data-i18n="ai_disclaimer">
+            Informational AI guidance only — not a substitute for clinical diagnosis by a licensed doctor.
+          </p>
+        </aside>
+
+        <!-- Right Column: Whom to Choose + Ranked Doctors -->
+        <section>
+          <div class="whom-card" id="whomToChooseCard">
+            <div class="whom-header">
+              <h3>💡 <span data-i18n="whom_title">AI Suggestion: Whom to Choose</span></h3>
+              <span class="whom-live-tag">AI Ranked</span>
+            </div>
+            <p id="whomSummaryText">Analyzing best doctors for your location and budget...</p>
+            <div id="whomPicksRow" class="whom-picks-row"></div>
+          </div>
+
+          <div class="results-toolbar">
+            <div>
+              <h3 id="resultsHeading" data-i18n="results_title">Top Ranked Doctors Near You</h3>
+              <small id="resolvedLocNote" style="color: #475569;"></small>
+            </div>
+            <div class="sort-wrap">
+              <label for="sortSelect" data-i18n="sort_label">Rank / Sort by:</label>
+              <select id="sortSelect" class="select-control" style="width: auto; padding: 8px 12px;">
+                <option value="ai_score" data-i18n="sort_ai">Best AI Match Score</option>
+                <option value="distance" data-i18n="sort_distance">Nearest Distance</option>
+                <option value="fees_low" data-i18n="sort_fees">Lowest Consultation Fee</option>
+                <option value="experience" data-i18n="sort_experience">Most Experienced</option>
+                <option value="rating" data-i18n="sort_rating">Highest Public Rating</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="rankedDoctorsList" class="doctor-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 2: Browse All Doctors -->
+  <section id="view-browse" class="view-section">
+    <div class="container">
+      <div class="panel-card" style="margin-bottom: 20px;">
+        <h2 style="margin: 0 0 6px; color: var(--blue-dark);" data-i18n="browse_title">Browse Verified Doctors Across India</h2>
+        <p style="margin: 0 0 16px; color: var(--text-muted);" data-i18n="browse_subtitle">Filter by medical specialty, city, or search by disease.</p>
+
+        <div class="filter-bar">
+          <input type="text" id="browseSearchInput" class="input-control" placeholder="Search doctor name, disease (e.g., dengue, migraine), locality..." />
+          <select id="browseSpecialtyFilter" class="select-control">
+            <option value="all">All Specialties</option>
+            <option value="General Medicine">General Medicine &amp; Infectious Diseases</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Pulmonology">Pulmonology &amp; Respiratory Care</option>
+            <option value="Gastroenterology">Gastroenterology &amp; Hepatology</option>
+            <option value="Endocrinology">Endocrinology &amp; Diabetology</option>
+            <option value="Neurology">Neurology</option>
+            <option value="Orthopedics">Orthopedics</option>
+            <option value="Dermatology">Dermatology</option>
+            <option value="Pediatrics">Pediatrics</option>
+            <option value="Gynecology">Gynecology &amp; Obstetrics</option>
+            <option value="ENT">ENT (Ear, Nose &amp; Throat)</option>
+            <option value="Ophthalmology">Ophthalmology</option>
+            <option value="Psychiatry">Psychiatry &amp; Mental Health</option>
+            <option value="Nephrology">Nephrology &amp; Urology</option>
+            <option value="Dentistry">Dentistry</option>
+          </select>
+          <select id="browseCityFilter" class="select-control">
+            <option value="all">All Cities</option>
+            <option value="Lucknow">Lucknow</option>
+            <option value="Delhi">New Delhi</option>
+            <option value="Noida">Noida</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Pune">Pune</option>
+            <option value="Jaipur">Jaipur</option>
+          </select>
+          <select id="browseFeeFilter" class="select-control">
+            <option value="all">All Fees (₹)</option>
+            <option value="0-300">Under ₹300</option>
+            <option value="0-500">Under ₹500</option>
+            <option value="300-800">₹300 – ₹800</option>
+            <option value="800-99999">₹800 &amp; Above</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="browseDoctorsGrid" class="browse-grid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: Doctor Onboarding (Join CareConnect) -->
+  <section id="view-join" class="view-section">
+    <div class="container join-container">
+      <div class="panel-card">
+        <h2 style="margin: 0 0 6px; color: var(--blue-dark);" data-i18n="join_title">Doctor Onboarding — Join CareConnect</h2>
+        <p style="margin: 0 0 18px; color: var(--text-muted);" data-i18n="join_subtitle">
+          Register your medical practice so CareConnect AI can match and recommend you to patients seeking care in your specialty and area.
+        </p>
+
+        <div id="joinSuccessBanner" class="alert-success" style="display: none;"></div>
+
+        <form id="doctorJoinForm">
+          <h3 class="form-section-title" data-i18n="join_basic">1. Basic Details &amp; Clinic Info</h3>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="docName">Doctor Full Name *</label>
+              <input type="text" id="docName" class="input-control" required placeholder="e.g., Dr. Amitabh Shukla" />
+            </div>
+            <div class="field-group">
+              <label for="docPhone">Clinic Contact Phone *</label>
+              <input type="text" id="docPhone" class="input-control" required placeholder="e.g., +91-98390-00112" />
+            </div>
+            <div class="field-group">
+              <label for="docEmail">Email Address</label>
+              <input type="email" id="docEmail" class="input-control" placeholder="e.g., dr.shukla@clinic.in" />
+            </div>
+            <div class="field-group">
+              <label for="docClinic">Clinic / Hospital Name *</label>
+              <input type="text" id="docClinic" class="input-control" required placeholder="e.g., Jeevan Jyoti Health Centre" />
+            </div>
+            <div class="field-group">
+              <label for="docCity">City *</label>
+              <input type="text" id="docCity" class="input-control" required placeholder="e.g., Lucknow" />
+            </div>
+            <div class="field-group">
+              <label for="docLocality">Locality / Area *</label>
+              <input type="text" id="docLocality" class="input-control" required placeholder="e.g., Gomti Nagar" />
+            </div>
+          </div>
+          <div class="field-group" style="margin-top: 12px;">
+            <label for="docAddress">Full Clinic Address (with Pincode) *</label>
+            <input type="text" id="docAddress" class="input-control" required placeholder="e.g., C-12, Vibhuti Khand, Gomti Nagar, Lucknow, UP 226010" />
+          </div>
+
+          <h3 class="form-section-title" data-i18n="join_qual">2. Qualification, Experience &amp; Patients Treated</h3>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="docQual">Education Qualification *</label>
+              <input type="text" id="docQual" class="input-control" required placeholder="e.g., MBBS, MD (General Medicine)" />
+            </div>
+            <div class="field-group">
+              <label for="docExp">Years of Experience *</label>
+              <input type="number" id="docExp" class="input-control" required min="0" max="65" placeholder="e.g., 12" />
+            </div>
+            <div class="field-group">
+              <label for="docPatients">Number of Patients Treated *</label>
+              <input type="number" id="docPatients" class="input-control" required min="0" placeholder="e.g., 8500" />
+            </div>
+            <div class="field-group">
+              <label for="docLanguages">Languages Spoken *</label>
+              <input type="text" id="docLanguages" class="input-control" required value="Hindi, English" placeholder="e.g., Hindi, English, Awadhi" />
+            </div>
+          </div>
+
+          <h3 class="form-section-title" data-i18n="join_spec">3. Specialty, Diseases &amp; Fees</h3>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="docSpecialty">Primary Medical Specialty *</label>
+              <select id="docSpecialty" class="select-control" required>
+                <option value="General Medicine & Infectious Diseases">General Medicine &amp; Infectious Diseases</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Pulmonology & Respiratory Care">Pulmonology &amp; Respiratory Care</option>
+                <option value="Gastroenterology & Hepatology">Gastroenterology &amp; Hepatology</option>
+                <option value="Endocrinology & Diabetology">Endocrinology &amp; Diabetology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Dermatology">Dermatology</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Gynecology & Obstetrics">Gynecology &amp; Obstetrics</option>
+                <option value="ENT (Ear, Nose & Throat)">ENT (Ear, Nose &amp; Throat)</option>
+                <option value="Ophthalmology">Ophthalmology</option>
+                <option value="Psychiatry & Mental Health">Psychiatry &amp; Mental Health</option>
+                <option value="Nephrology & Urology">Nephrology &amp; Urology</option>
+                <option value="Dentistry">Dentistry</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="docFees">Consultation Fee (₹) *</label>
+              <input type="number" id="docFees" class="input-control" required min="0" max="50000" placeholder="e.g., 400" />
+            </div>
+          </div>
+          <div class="field-group" style="margin-top: 12px;">
+            <label for="docDiseases">Specialized Diseases &amp; Conditions Treated (comma-separated) *</label>
+            <textarea id="docDiseases" class="textarea-control" required placeholder="e.g., Fever, Dengue, Typhoid, Diabetes, Hypertension, Viral Infections"></textarea>
+          </div>
+          <div class="field-group" style="margin-top: 12px;">
+            <label for="docAvailability">Clinic Availability &amp; Timings *</label>
+            <input type="text" id="docAvailability" class="input-control" required value="Mon-Sat: 10:00 AM - 2:00 PM, 5:30 PM - 8:30 PM" />
+          </div>
+
+          <div style="margin-top: 20px;">
+            <button type="submit" class="btn-primary" data-i18n="join_submit">Register Doctor Profile on CareConnect</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: How AI Ranking Works -->
+  <section id="view-how" class="view-section">
+    <div class="container">
+      <div class="panel-card">
+        <h2 style="margin: 0 0 6px; color: var(--blue-dark);" data-i18n="how_title">How CareConnect AI Categorizes &amp; Ranks Doctors</h2>
+        <p style="margin: 0; color: var(--text-muted);" data-i18n="how_subtitle">Transparent, patient-first scoring designed for trust and accessibility.</p>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <h4>1. AI Disease &amp; Symptom Mapping (30%)</h4>
+            <p>Analyzes your described symptoms or disease in English &amp; regional terms, estimates condition probabilities, and matches specialists treating those exact conditions.</p>
+          </div>
+          <div class="pillar-card">
+            <h4>2. Proximity &amp; Distance (22%)</h4>
+            <p>Resolves your Indian address, locality, or pincode (or live GPS) and computes Haversine distance in kilometers to prioritize reachable nearby clinics.</p>
+          </div>
+          <div class="pillar-card">
+            <h4>3. Experience &amp; Patients Treated (20%)</h4>
+            <p>Evaluates total years of clinical practice alongside the volume of patients treated to surface seasoned, battle-tested physicians.</p>
+          </div>
+          <div class="pillar-card">
+            <h4>4. Public Reviews &amp; Trust (15%)</h4>
+            <p>Combines patient ratings and verified review volume — dynamically updating whenever patients submit new feedback on CareConnect.</p>
+          </div>
+          <div class="pillar-card">
+            <h4>5. Fee Affordability Fit (13%)</h4>
+            <p>Matches each doctor's consultation fee (₹) against the budget you entered, highlighting affordable options without compromising quality.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Localhost & Offline Presentation Section -->
+      <div class="panel-card offline-pres-card">
+        <div class="offline-pres-header">
+          <div>
+            <h2 style="margin: 0 0 6px; color: var(--blue-dark);">💻 Run at Localhost &amp; Offline Presentation Mode</h2>
+            <p style="margin: 0; color: var(--text-muted);">
+              CareConnect runs 100% locally with zero external internet, zero external CDNs, local SQLite storage, and a built-in Python AI engine — ideal for live stage/classroom presentations without Wi-Fi.
+            </p>
+          </div>
+          <span class="offline-badge">● 100% Offline-Ready</span>
+        </div>
+
+        <div class="offline-grid">
+          <div class="offline-box">
+            <h4>1. Localhost Endpoints</h4>
+            <ul>
+              <li><strong>Web App:</strong> <code>http://localhost:8000</code></li>
+              <li><strong>Swagger API Docs:</strong> <code>http://localhost:8000/docs</code></li>
+              <li><strong>Database File:</strong> <code>careconnect.db</code> (31+ doctors pre-seeded)</li>
+              <li><strong>Zero External Assets:</strong> All logos, CSS, JS &amp; 6 languages are local.</li>
+            </ul>
+          </div>
+
+          <div class="offline-box">
+            <h4>2. One-Time Offline Setup (While Online)</h4>
+            <p>Cache Python wheels into <code>offline_packages/</code> before disconnecting Wi-Fi:</p>
+            <code class="code-snippet"># Linux / macOS
+bash prepare_offline.sh
+
+# Windows
+prepare_offline.bat</code>
+          </div>
+
+          <div class="offline-box">
+            <h4>3. Launch Offline at Localhost</h4>
+            <p>Starts instantly with no internet using <code>host.py</code> or launcher scripts:</p>
+            <code class="code-snippet"># Python host runner (auto-opens browser)
+python host.py
+
+# Or offline scripts:
+bash run_local.sh   # Linux/macOS
+run_local.bat       # Windows</code>
+            <p style="margin-top:6px;">Optional custom domain: copy <code>hosts</code> (<code>127.0.0.1 careconnect.local</code>) to your OS hosts file.</p>
+          </div>
+        </div>
+
+        <h3 style="margin: 0 0 10px; color: var(--blue-dark); font-size: 1rem;">🎤 4-Step Live Presentation Demo Flow</h3>
+        <div class="pres-steps-row">
+          <div class="pres-step">
+            <strong>Step 1: Patient AI Discovery</strong>
+            <span>Log in via <b>Demo Patient</b>, ask symptoms (e.g. fever or chest pain), and show AI specialty &amp; likelihood bars + 5-pillar doctor ranking.</span>
+          </div>
+          <div class="pres-step">
+            <strong>Step 2: Smart Filters &amp; 6 Languages</strong>
+            <span>Filter by Specialization, Fee (₹), and City; switch 🌐 language live between English, हिन्दी, বাংলা, தமிழ், मराठी, తెలుగు.</span>
+          </div>
+          <div class="pres-step">
+            <strong>Step 3: Doctor Onboarding</strong>
+            <span>Switch to <b>Demo Doctor</b>, open <b>For Doctors (Join)</b>, and register a clinic (enters as Pending Official Verification).</span>
+          </div>
+          <div class="pres-step">
+            <strong>Step 4: Official Admin Audit</strong>
+            <span>Select <b>🛡️ Admin</b> with Security Code to verify the new doctor profile as real and moderate patient reviews.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: Admin Management Dashboard -->
+  <section id="view-admin" class="view-section">
+    <div class="container">
+      <div class="panel-card" style="margin-bottom: 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="margin:0 0 4px; color:var(--blue-dark);">🛡️ Admin Website Management Console</h2>
+            <p style="margin:0; color:var(--text-muted);">Manage verified doctors, monitor patient consultation bookings, and oversee registered accounts.</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="btn-secondary" onclick="loadAdminOverview()">↻ Refresh Data</button>
+            <button type="button" class="btn-green" onclick="switchView('join')">+ Add New Doctor</button>
+          </div>
+        </div>
+
+        <div class="admin-kpi-grid" id="adminKpiGrid"></div>
+      </div>
+
+      <div class="panel-card" style="margin-bottom: 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 style="margin:0; color:var(--blue-dark);">Doctor Profile Verification &amp; Audit (<span id="adminDocCount">0</span>)</h3>
+          <select id="adminDocFilter" class="select-control" style="width:auto; padding:7px 12px;" onchange="renderAdminDoctorsTable()">
+            <option value="all">All Doctors</option>
+            <option value="pending">Pending Verification Only</option>
+            <option value="verified">Verified Only</option>
+          </select>
+        </div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Doctor &amp; Clinic</th>
+                <th>Credentials &amp; Contact</th>
+                <th>Specialty &amp; City</th>
+                <th>Fee &amp; Rating</th>
+                <th>Verification</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminDoctorsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-bottom: 20px;">
+        <h3 style="margin:0 0 12px; color:var(--blue-dark);">Manage Patient Reviews (<span id="adminRevCount">0</span>)</h3>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Rating</th>
+                <th>Condition</th>
+                <th>Review Comment</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminReviewsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-split-grid">
+        <div class="panel-card">
+          <h3 style="margin:0 0 12px; color:var(--blue-dark);">Recent Consultation Bookings</h3>
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="margin:0 0 12px; color:var(--blue-dark);">Registered Users</h3>
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal: Doctor Profile & Patient Reviews -->
+  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalDocName" style="margin: 0; color: var(--blue-dark);">Doctor Profile</h3>
+        <button class="modal-close" onclick="closeModal('profileModal')">&times;</button>
+      </div>
+      <div id="modalDocBody"></div>
+
+      <hr style="border: none; border-top: 1px solid var(--border-light); margin: 18px 0;" />
+      <h4 style="margin: 0 0 10px; color: var(--blue-dark);">Leave a Patient Review</h4>
+      <form id="reviewForm">
+        <input type="hidden" id="reviewDocId" />
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="revPatientName">Your Name *</label>
+            <input type="text" id="revPatientName" class="input-control" required placeholder="e.g., Rahul V." />
+          </div>
+          <div class="field-group">
+            <label for="revRating">Rating *</label>
+            <select id="revRating" class="select-control">
+              <option value="5">★★★★★ (5 - Excellent)</option>
+              <option value="4">★★★★☆ (4 - Very Good)</option>
+              <option value="3">★★★☆☆ (3 - Good)</option>
+              <option value="2">★★☆☆☆ (2 - Fair)</option>
+              <option value="1">★☆☆☆☆ (1 - Poor)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group" style="margin-top: 10px;">
+          <label for="revCondition">Condition Treated</label>
+          <input type="text" id="revCondition" class="input-control" placeholder="e.g., Dengue Fever / Migraine" />
+        </div>
+        <div class="field-group" style="margin-top: 10px;">
+          <label for="revComment">Your Review *</label>
+          <textarea id="revComment" class="textarea-control" required placeholder="Share your consultation experience..."></textarea>
+        </div>
+        <button type="submit" class="btn-green" style="margin-top: 12px;">Submit Review &amp; Update Ranking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Book Consultation -->
+  <div id="bookModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="margin: 0; color: var(--blue-dark);">Book Consultation</h3>
+        <button class="modal-close" onclick="closeModal('bookModal')">&times;</button>
+      </div>
+      <p id="bookDocInfo" style="margin: 0 0 14px; font-weight: 600; color: var(--green-heal);"></p>
+      <div id="bookConfirmation" class="alert-success" style="display: none;"></div>
+      <form id="bookForm">
+        <input type="hidden" id="bookDocId" />
+        <div class="field-group">
+          <label for="bookPatientName">Patient Name *</label>
+          <input type="text" id="bookPatientName" class="input-control" required placeholder="Enter patient full name" />
+        </div>
+        <div class="field-group" style="margin-top: 10px;">
+          <label for="bookPatientPhone">Mobile Number *</label>
+          <input type="text" id="bookPatientPhone" class="input-control" required placeholder="+91-98XXXXXXXX" />
+        </div>
+        <div class="field-group" style="margin-top: 10px;">
+          <label for="bookDate">Preferred Date *</label>
+          <input type="date" id="bookDate" class="input-control" required />
+        </div>
+        <div class="field-group" style="margin-top: 10px;">
+          <label for="bookSymptoms">Symptoms Summary *</label>
+          <textarea id="bookSymptoms" class="textarea-control" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top: 14px; width: 100%;">Confirm Appointment Request</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+      <img src="/assets/careconnect-brand-logo.png?v=3" alt="CareConnect Healthcare Logo" style="width:76px; height:76px; object-fit:contain; border-radius:12px;" />
+      <p style="margin: 0;" data-i18n="footer_note">
+        CareConnect — Helping patients across India find trustworthy, affordable, and nearby healthcare.
+      </p>
+    </div>
+  </footer>
+  </div><!-- end #mainAppShell -->
+
+  <script src="/i18n.js?v=7"></script>
+  <script src="/app.js?v=7"></script>
+</body>
+</html>

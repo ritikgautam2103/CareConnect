@@ -1,0 +1,5 @@
+fastapi>=0.115.0
+uvicorn>=0.32.0
+pydantic>=2.9.0
+# Optional MongoDB driver if switching from built-in SQLite to MongoDB:
+# pymongo>=4.10.0
